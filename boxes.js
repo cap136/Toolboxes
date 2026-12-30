@@ -1,17 +1,44 @@
-/* Toolboxes: what is in each toolbox.
+/* Toolboxes: the Reference bank, plus the templates for new toolboxes (at the bottom).
+   Here a "box" is one section of the bank.
    Nothing is copied here. Each toolbox reads the bank straight from the site it belongs to, so a change there shows up here by itself.
    A tool is {id, t name, d words, u link, k kind, g drawer, tags[], img, x extra words to search, s the site it came from}.
    To add a toolbox: copy one in BOXES, give it the next n, and write a load() that returns a list of tools. */
 (function(){
 "use strict";
-const ROOT="https://cap136.github.io/",HERE=/\.github\.io$|^localhost$|^127\./.test(location.hostname);
-const url=(repo,p)=>ROOT+repo+"/"+(p||"");
+/* Every site this one uses, each with its whole address. The school copy (SchoolSites) swaps these one by one,
+   and only for sites it has, so keep them written out in full. A new site needs a line here. */
+const AT={
+ "VisualsStudio":"https://cap136.github.io/VisualsStudio/",
+ "aac4me":"https://cap136.github.io/aac4me/",
+ "SocialStoryBuilder":"https://cap136.github.io/SocialStoryBuilder/",
+ "SocialStoryBooks":"https://cap136.github.io/SocialStoryBooks/",
+ "staff-training":"https://cap136.github.io/staff-training/",
+ "meaningmakingmedia":"https://cap136.github.io/meaningmakingmedia/",
+ "thrive":"https://cap136.github.io/thrive/",
+ "brain-games":"https://cap136.github.io/brain-games/",
+ "behavior-lessons":"https://cap136.github.io/behavior-lessons/",
+ "behavior-sim":"https://cap136.github.io/behavior-sim/",
+ "paths-extended":"https://cap136.github.io/paths-extended/",
+ "IEPGoalBank":"https://cap136.github.io/IEPGoalBank/",
+ "ETRBuilder":"https://cap136.github.io/ETRBuilder/",
+ "Reinforcers":"https://cap136.github.io/Reinforcers/",
+ "LessonPlanner":"https://cap136.github.io/LessonPlanner/",
+ "resources":"https://cap136.github.io/resources/",
+ "ActivityPlanner":"https://cap136.github.io/ActivityPlanner/",
+ "ActivityRecipes":"https://cap136.github.io/ActivityRecipes/",
+ "made4u":"https://cap136.github.io/made4u/",
+ "adapt_studio":"https://cap136.github.io/adapt_studio/",
+ "TimelineBuilder":"https://cap136.github.io/TimelineBuilder/",
+ "ClassroomSetup":"https://cap136.github.io/ClassroomSetup/",
+ "GetToKnowMe":"https://cap136.github.io/GetToKnowMe/"
+};
+const url=(repo,p)=>{if(!AT[repo])throw new Error("Add "+repo+" to AT");return AT[repo]+(p||"")};
 /* ---------- reading the other sites ---------- */
-const MEMO={};
+const MEMO={},GH=["https://cap136","github.io"].join(".")+"/";
 function text(repo,p){const k=repo+"/"+p;return MEMO[k]=MEMO[k]||(async()=>{let r=null;
-  if(HERE)try{r=await fetch("/"+k)}catch(e){}
-  if(!r||!r.ok)r=await fetch(ROOT+k);
-  if(!r.ok)throw new Error(k+" "+r.status);return r.text()})().catch(e=>{delete MEMO[k];throw e})}
+  const tries=[...new Set([/^(localhost|127\.)/.test(location.hostname)?"/"+k:url(repo,p),GH+k])];
+  for(const u of tries){try{r=await fetch(u)}catch(e){r=null}if(r&&r.ok)break}
+  if(!r||!r.ok)throw new Error(k+" "+(r?r.status:"didn't load"));return r.text()})().catch(e=>{delete MEMO[k];throw e})}
 const json=async(repo,p)=>JSON.parse(await text(repo,p));
 /* files that set window.SOMETHING */
 async function win(repo,p){const w={};new Function("window",await text(repo,p))(w);return w}
@@ -125,5 +152,18 @@ function csv(s){const R=[[]];let c="",q=false;for(let i=0;i<s.length;i++){const 
 const DATA={},JOB={};
 function load(n){const b=BOXES.find(x=>x.n===n);if(!b)return Promise.resolve([]);
  return JOB[n]=JOB[n]||b.load().then(L=>{const seen={},hold=window.CC_STATUS||{},out=[];L.forEach(x=>{if(!x.t)return;if((hold[x.s.toLowerCase()]||{}).hold)return;while(seen[x.id])x.id+="_";seen[x.id]=1;x.tags=[...new Set(x.tags.filter(Boolean))];x.b=n;out.push(x)});out.miss=L.miss;return DATA[n]=out}).catch(e=>{console.warn("Toolbox "+n,e);delete JOB[n];throw e})}
-window.TBX={BOXES,DATA,load,slug,web,cover,yt};
+/* ---------- templates: the empty drawers a new toolbox starts with. [name, what goes in it] ---------- */
+const TEMPLATES=[
+{id:"skill",t:"Build a skill",d:"Learn it, teach it, practice it",dr:[["Learn about it","Background for the adults"],["Teach it","Lessons, stories and slides"],["Practice it","Games and activities"],["Visuals and reminders","What stays up on the wall or the desk"],["When it's hard","What to try on a rough day"]]},
+{id:"talk",t:"A hard conversation",d:"Before, during and after",dr:[["Get ready","What to know and bring"],["Words to use","Openers, scripts and questions"],["If it gets heated","Ways to slow it down"],["Things to show or hand over","Visuals, handouts and forms"],["Follow up","What happens next"]]},
+{id:"time",t:"Before, during, after",d:"For anything that happens in a moment",dr:[["Before","Set it up"],["In the moment","What to do right then"],["After","Repair, reflect and plan"]]},
+{id:"who",t:"By who it's for",d:"Students, staff and families",dr:[["For students",""],["For staff",""],["For families",""]]},
+{id:"kind",t:"By kind of tool",d:"Watch, read, do, print",dr:[["Watch","Videos and clips"],["Read","Books and articles"],["Do","Games and activities"],["Print","Visuals and handouts"]]},
+{id:"blank",t:"Blank",d:"One drawer. Add your own",dr:[["Tools",""]]}];
+const drawers=id=>TEMPLATES.find(t=>t.id===id).dr.map((d,i)=>({id:"d"+(i+1),t:d[0],p:d[1]}));
+/* what is on the home page before anything is saved: empty, ready to build */
+const START=[
+{n:101,t:"Tools to build resilience",d:"",c:"#1fa86a",bg:"#d3f3e2",i:"grow",dr:drawers("skill"),items:[]},
+{n:102,t:"Tools for hard conversations",d:"",c:"#2f6fe0",bg:"#dce7ff",i:"talk",dr:drawers("talk"),items:[]}];
+window.TBX={url,TEMPLATES,START,drawers,BOXES,DATA,load,slug,web,cover,yt};
 })();
