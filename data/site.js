@@ -1,7 +1,7 @@
 /* Toolboxes site edits (made in Admin > Edit). Safe to delete to go back to the original. */
 window.YCH_SITE = {
  "v": 1,
- "t": 1798675345030,
+ "t": 1798675351451,
  "text": {},
  "hide": [],
  "order": {},
@@ -53,11 +53,6 @@ window.YCH_SITE = {
     "look": {},
     "bl": [
      {
-      "id": "myasupuuhny",
-      "y": "text",
-      "t": ""
-     },
-     {
       "id": "myasuykl4fs",
       "y": "cols",
       "h": [
@@ -78,38 +73,6 @@ window.YCH_SITE = {
         ""
        ]
       ]
-     },
-     {
-      "id": "myasupuu3yh",
-      "y": "head",
-      "t": "What it is"
-     },
-     {
-      "id": "myasupuuatn",
-      "y": "text",
-      "t": ""
-     },
-     {
-      "id": "myasupuubjx",
-      "y": "head",
-      "t": "Try this"
-     },
-     {
-      "id": "myasupuussn",
-      "y": "list",
-      "m": "check",
-      "L": [
-       "",
-       "",
-       ""
-      ]
-     },
-     {
-      "id": "myasupuud44",
-      "y": "box",
-      "ic": "bulb",
-      "t": "Remember",
-      "d": ""
      }
     ]
    }
