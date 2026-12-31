@@ -1,7 +1,7 @@
 /* Toolboxes site edits (made in Admin > Edit). Safe to delete to go back to the original. */
 window.YCH_SITE = {
  "v": 1,
- "t": 1798675351451,
+ "t": 1798675359774,
  "text": {},
  "hide": [],
  "order": {},
@@ -56,7 +56,7 @@ window.YCH_SITE = {
       "id": "myasuykl4fs",
       "y": "cols",
       "h": [
-       "Try this",
+       "Why Questions",
        "Instead of"
       ],
       "L": [
