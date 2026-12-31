@@ -7,6 +7,7 @@ Live at https://cap136.github.io/Toolboxes/
 - A toolbox holds **tools** in a list. A tool has a picture and can open a link, hold things inside, or both. **Drawers** are sub skills and are optional: a tool with `dr:""` isn't in one.
 - **Pictures** are in `icons.js`, drawn for this site (no emojis). To add one, put a line in the group it belongs to. Its words decide when it gets suggested.
 - **Handouts and worksheets** (`#sheets`, `#s-<id>`) are built on the site from pieces and saved in `data/site.js` (`bank.sheets`). They are bank section 14, so they can go in any toolbox. "Make adapted versions" sends pick, match and sort parts to made4u through its share link.
+  Tapping words opens a bar (size, color, fill, outline, font). Each box keeps its look in `st`, a piece keeps its width in `pw`, and "Put anywhere" boxes (`tbox`, `fpic`) stay beside the piece named in `at`.
 - **Reference bank** (`#bank`) is everything from the other sites, in 13 sections (`BOXES` in `boxes.js`).
 - A tool put in a toolbox keeps its own copy of the name, words and link, so they can be changed there without changing the bank.
 
